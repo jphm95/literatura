@@ -1,6 +1,5 @@
 package com.alluracursos.literalura.main;
 
-import com.alluracursos.literalura.model.DatosLibro;
 import com.alluracursos.literalura.model.Libro;
 import com.alluracursos.literalura.model.RespuestaLibros;
 import com.alluracursos.literalura.service.ConsumoAPI;
@@ -90,7 +89,7 @@ public class PrincipalLibros {
 
     private List<Libro> mapear(RespuestaLibros r) {
         if (r == null || r.resultados() == null) return List.of();
-        return r.resultados().stream().map(DatosLibro::new).map(Libro::new).collect(Collectors.toList());
+        return r.resultados().stream().map(Libro::new).collect(Collectors.toList());
     }
 
     private void imprimirLista(List<Libro> libros) {
